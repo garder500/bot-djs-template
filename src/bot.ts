@@ -13,10 +13,6 @@ import * as commandList from "@/commands/command.list";
 import pino from "pino";
 
 export default class Bot extends Client {
-    timeouts: Map<string, Map<string, boolean>> = new Map<
-        string,
-        Map<string, boolean>
-    >();
     commands: Map<string, CommandsBase> = new Map<string, CommandsBase>();
     database: PrismaClient;
     security_key: Buffer;
@@ -49,9 +45,15 @@ export default class Bot extends Client {
         });
 
         this.database = database;
-        this.logger= logger;
+        this.logger = logger;
         let key = process.env.SECURITY_KEY || "R5U8X/A?D(G+KbPeShVmYq3t6w9z$C&F";
         this.security_key = Buffer.from(key, "utf-8");
+
+        /** Main Loop - Serve for Periodics tasks. add when needed
+          setInterval(() => {
+
+          }, 1000);        
+         **/
     }
 
 
